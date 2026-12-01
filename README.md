@@ -4,8 +4,16 @@ Sprig64 is a register-level systems language for GPT-authored native programs. A
 
 ## Run the verified example
 
+If you haven't cloned the repository yet, run these commands:
+
 ```sh
-cd /Users/fang/Desktop/codex_projects/new_english
+git clone https://github.com/EmperorHydra/new_english.git
+cd new_english
+```
+
+From the repository root, run:
+
+```sh
 ./sprig run examples/sumbytes.s64 -- ABC
 ```
 
