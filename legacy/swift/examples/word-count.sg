@@ -1,0 +1,30 @@
+; ./sprig run examples/word-count.sg -- input.txt
+; Count runs of Unicode letters in a UTF-8 file, ignoring case. Print words in sorted order.
+(import Foundation)
+(import Darwin)
+
+(fn fail (params (p _ message String) (p _ code Int32)) Never
+  (do
+    (eval (call (. (. FileHandle standardError) write)
+                (new Data (. (+ message "\n") utf8))))
+    (eval (call exit code))))
+
+(let arguments _ (. CommandLine arguments))
+(guard (== (. arguments count) 2)
+  (do (eval (call fail "usage: word-count FILE" 64))))
+
+(let path String (at arguments 1))
+(do-catch
+  (do
+    (let text String (try (new String (: contentsOfFile path) (: encoding (.case utf8)))))
+    (let words _ (call (. text split)
+      (: whereSeparator (lambda ((character Character)) Bool
+        (do (return (! (. character isLetter))))))))
+    (var counts (dict String Int) (dict))
+    (for piece words
+      (do
+        (let word String (call (. piece lowercased)))
+        (update += (at counts word (: default 0)) 1)))
+    (for word (call (. (. counts keys) sorted))
+      (do (eval (call print word (at counts word (: default 0)) (: separator "\t"))))))
+  (catch (do (eval (call fail (+ (+ "word-count: " path) (+ ": " (. error localizedDescription))) 1)))))

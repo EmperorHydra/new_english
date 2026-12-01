@@ -1,0 +1,11 @@
+(actor Counter
+  (var count Int 0)
+  (fn add (params (p _ delta Int)) Void (do (update += count delta))))
+(fn total (params) Int (effects async)
+  (do
+    (let counter Counter (call Counter))
+    (async-let first Void (call (. counter add) 19))
+    (async-let second Void (call (. counter add) 23))
+    (let _ _ (await (tuple first second)))
+    (return (await (. counter count)))))
+(eval (call print (await (call total))))

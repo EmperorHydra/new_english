@@ -1,0 +1,46 @@
+{
+  "language": "Sprig64",
+  "version": "0.1",
+  "target": {"triple":"arm64-apple-macosx12.0","cpu":"apple-m1","release":["-O","-whole-module-optimization"]},
+  "notation": {"form":"(head children...)","atom":"identifier, number, keyword or operator","string":"JSON quoted string","comment":"semicolon through end of line","?":"optional operand","*":"zero or more","+":"one or more","|":"alternative"},
+  "entry": ["A file is an ordered forest of declarations and statements.", "Pass source files in program order.", "Use top-level statements or a nominal declaration with (attrs main) and a static main method."],
+  "expr": {
+    "call":"expr arg*", "new":"type arg*", ":":"label expr (argument only)", ".":"expr member", "?.":"expr member", ".case":"member",
+    "at":"expr arg+", "at?":"expr arg+", "array":"expr*", "dict":"(pair key value)*", "tuple":"arg*",
+    "vec":"scalarType lane+", "splat":"scalarType width expr", "lambda":"((name type)*) resultType effects? block",
+    "group":"expr", "select":"condition yes no", "try|try?|try!|await|unwrap":"expr", "as|as?|as!|is":"expr type",
+    "keypath":"rootTypeOrUnderscore member+", "type":"type", "from|until|through":"expr"
+  },
+  "operators": {
+    "prefix":["+","-","!","~","&"],
+    "binary":["+","-","*","/","%","&+","&-","&*","&","|","^","<<",">>","&<<","&>>","==","!=","===","!==","<","<=",">",">=","&&","||","??","...","..<","~="]
+  },
+  "type": {
+    "atom":"named type", "of":"genericType type+", ".":"type nestedName", "array|opt|metatype|inout|some|any|escaping|sendable|autoclosure":"type",
+    "vec":"scalarType width", "dict":"keyType valueType", "tuple":"typeOrLabeledType*", "and":"protocol protocol+",
+    "fn":"(type*) returnType effects?"
+  },
+  "pattern": {"atom":"literal, name or _", ".case":"caseName pattern*", "tuple":"pattern*", "let|var|some":"pattern", "as":"pattern type","is":"type","value":"expr"},
+  "decl": {
+    "import":"module", "struct|class|enum|actor|protocol":"name option* decl*", "extension":"type option* decl*",
+    "fn":"name params resultType option* block", "init":"params option* block", "deinit":"block",
+    "let|var":"name typeOrUnderscore initializer? option*", "case":"name payloadType*", "raw-case":"name literal",
+    "typealias":"name type option*", "associatedtype":"name option*", "computed":"name type option* accessors",
+    "subscript":"params type option* accessors", "require-subscript":"params type option*", "require-init":"params option*",
+    "require-fn":"name params type option*", "require-var":"name type option*"
+  },
+  "stmt": {
+    "eval":"expr", "let|var":"name typeOrUnderscore initializer? option*", "set":"lvalue expr", "update":"compoundOperator lvalue expr",
+    "return":"expr?", "throw":"expr", "if":"condition block (block|if)?", "while|guard":"condition block",
+    "async-let":"name typeOrUnderscore expr", "for|for-await|for-try-await":"pattern sequence block", "repeat":"block condition",
+    "switch":"expr arm*", "do":"stmt*", "do-catch":"block (catch pattern? block)+", "defer":"block", "break|continue":"label?", "label":"name stmt","fallthrough":""
+  },
+  "groups": {
+    "params":"(p external internal type defaultExpr?)*", "do":"stmt*", "mods":"modifier+", "attrs":"attribute+",
+    "effects":"effect+", "generic":"typeParam+", "conforms":"type+", "where":"(conforms type type)|(same type type), one or more",
+    "access":"get set?", "accessors":"(get block) (set parameter? block)?", "failable":"? or !",
+    "when":"pattern+ block", "where-case":"pattern condition block", "default":"block",
+    "conditions":"condition+", "bind|bind-var":"name optionalExpr", "match":"pattern expr"
+  },
+  "edits": {"tree":"outer JSON array = file; nested array = list; JSON string = atom; object with s = string literal","path":"dot-separated zero-based indexes from file root, counting form heads","check":"sprig check --json FILE","replace":"sprig replace FILE PATH FORM", "canonicalize":"sprig fmt FILE"}
+}

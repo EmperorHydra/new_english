@@ -1,0 +1,22 @@
+(enum Term (mods indirect)
+  (case number Int)
+  (case plus Term Term)
+  (case times Term Term))
+(protocol IntegerValue
+  (require-fn value (params) Int))
+(extension Term (conforms IntegerValue)
+  (fn value (params) Int
+    (do (switch self
+      (when (.case number (let n)) (do (return n)))
+      (when (.case plus (let a) (let b))
+        (do (return (+ (call (. a value)) (call (. b value))))))
+      (when (.case times (let a) (let b))
+        (do (return (* (call (. a value)) (call (. b value))))))))))
+(fn values (params (p _ items (array T))) (array Int)
+  (generic T) (where (conforms T IntegerValue))
+  (do (return (call (. items map)
+    (lambda ((item T)) Int (do (return (call (. item value)))))))))
+(let six Term (call (.case number) 6))
+(let seven Term (call (.case number) 7))
+(let product Term (call (.case times) six seven))
+(eval (call print (call values (array six seven product))))

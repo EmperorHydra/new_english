@@ -1,0 +1,45 @@
+{
+  "records": 4102,
+  "platform": "Darwin arm64",
+  "os_version": "26.6.2",
+  "python": "3.15.2",
+  "load": {
+    "scope": "warm open/read/decode + operand and ID validation",
+    "samples": 21,
+    "loads_per_sample": 4,
+    "formats": {
+      "binary": {
+        "bytes": 25386,
+        "median_us": 7537.0,
+        "p10_us": 7423.11,
+        "p90_us": 8052.47
+      },
+      "numeric_jsonl": {
+        "bytes": 66468,
+        "median_us": 8312.7,
+        "p10_us": 8199.34,
+        "p90_us": 8728.68
+      },
+      "named_jsonl": {
+        "bytes": 113599,
+        "median_us": 10730.91,
+        "p10_us": 10472.5,
+        "p90_us": 11005.0
+      }
+    }
+  },
+  "authoring": {
+    "scope": "serialized author text, including final newlines",
+    "counter": "VS Code Copilot tokenizer",
+    "encoding": "o200k_base",
+    "tokens": {
+      "named_jsonl": 60518,
+      "numeric_jsonl": 48227
+    },
+    "utf8_bytes": {
+      "named_jsonl": 113599,
+      "numeric_jsonl": 66468
+    },
+    "input_context": []
+  }
+}

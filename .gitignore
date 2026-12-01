@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/build/
+
+/legacy/swift/build/
+.DS_Store

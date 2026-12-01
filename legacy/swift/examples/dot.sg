@@ -1,0 +1,5 @@
+(typealias V4 (vec Float 4) (mods public))
+(fn dot4 (params (p _ left V4) (p _ right V4)) Float (mods public)
+  (do (return (call (. (* left right) sum)))))
+(let weights V4 (vec Float 1.0 2.0 3.0 4.0))
+(eval (call print (call dot4 weights (splat Float 4 2.0))))

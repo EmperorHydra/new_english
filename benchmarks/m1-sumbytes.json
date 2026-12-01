@@ -1,0 +1,58 @@
+{
+  "records": 63,
+  "platform": "Darwin arm64",
+  "os_version": "26.6.2",
+  "python": "3.15.2",
+  "load": {
+    "scope": "warm open/read/decode + operand and ID validation",
+    "samples": 41,
+    "loads_per_sample": 40,
+    "formats": {
+      "binary": {
+        "bytes": 386,
+        "median_us": 104.04,
+        "p10_us": 101.62,
+        "p90_us": 106.58
+      },
+      "numeric_jsonl": {
+        "bytes": 874,
+        "median_us": 123.96,
+        "p10_us": 121.9,
+        "p90_us": 129.33
+      },
+      "named_jsonl": {
+        "bytes": 1281,
+        "median_us": 135.98,
+        "p10_us": 133.41,
+        "p90_us": 143.47
+      }
+    }
+  },
+  "authoring": {
+    "scope": "serialized author text, including final newlines",
+    "counter": "VS Code Copilot tokenizer",
+    "encoding": "o200k_base",
+    "tokens": {
+      "named_jsonl": 603,
+      "numeric_jsonl": 534,
+      "edit_jsonl": 12
+    },
+    "utf8_bytes": {
+      "named_jsonl": 1281,
+      "numeric_jsonl": 874,
+      "edit_jsonl": 27
+    },
+    "input_context": [
+      {
+        "file": "build/seed-context.jsonl",
+        "tokens": 28,
+        "utf8_bytes": 58
+      },
+      {
+        "file": "build/li-spec.json",
+        "tokens": 115,
+        "utf8_bytes": 392
+      }
+    ]
+  }
+}
